@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜签 · 三维摆位</title>
+<style>
+*{box-sizing:border-box}body{background:#151d27;color:#f8f5ec;font:16px/1.65 system-ui,sans-serif;margin:auto;width:min(1120px,94vw);padding:18px 0 40px}header,nav,.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin:4px 0 17px}h1{margin:0;font-size:21px}small,label{color:#c3d1d8}button,a{color:inherit;border:1px solid #455765;border-radius:6px;background:transparent;padding:7px 13px;cursor:pointer;font:inherit}a{color:#c4e7d3;text-decoration:none}button:hover,a:hover{border-color:#bbd3c3}button[aria-pressed=true]{background:#b7e2cf;color:#18261e}button:focus-visible,a:focus-visible{outline:2px solid #edbf81}#frame{border-radius:10px;background:#f0efe7;margin-top:14px;overflow:hidden;position:relative;height:min(63vh,67vw);min-height:265px}img,canvas{object-fit:contain;width:100%;height:100%;position:absolute;inset:0}canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.controls{padding-top:16px;gap:10px 22px}label{display:flex;align-items:center;gap:8px;flex:1 1 210px}input{accent-color:#b7e2cf;flex:1;min-width:72px}p{margin:13px 0}details{border-top:1px solid #425059;padding:12px 0}summary{cursor:pointer}@media(max-width:550px){button,a{font-size:14px;padding:5px 10px}#frame{height:47vh}nav{gap:5px}}
+</style>
+<header><h1>镜签　空间推演</h1><a id="save" download>下载当前机位 PNG</a></header>
+<nav id="nav" aria-label="机位"></nav>
+<div id="frame"><img id="still" alt="当前机位的体块关系"><canvas id="stage" hidden width="840" height="640" aria-label="旋转场景"></canvas></div>
+<div class="controls"><label>水平旋转<input type="range" min="-180" max="180" value="0" id="yaw"></label><label>俯仰<input id="pitch" type="range" min="-90" max="90" value="15"></label><label>缩放<input id="scale" type="range" min="50" max="380" value="100"></label></div>
+<p id="note" aria-live="polite"></p>
+<details><summary>怎么看这张图</summary><p>机位按钮展示已经计算的固定画幅，适合给画师作姿势和遮挡参考。拖动滑杆或切到自由观察，可以绕场景中心检查连接和遮挡。自由观察采用正交镜头，转动不会改写机位。体块采用简化的平行光，投影与实际材质仍需另判。</p></details>
+<script>
+'use strict';
+const scene=/*SCENE*/;
+const $=id=>document.getElementById(id),mesh=scene.mesh,ctx=$('stage').getContext('2d');
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x);
+for(const t of mesh)for(const p of t.slice(1,4))p.forEach((v,i)=>{lo[i]=Math.min(lo[i],v);hi[i]=Math.max(hi[i],v)});
+const center=lo.map((x,i)=>(x+hi[i])*.5),span=Math.hypot(...sub(hi,lo));
+const buttons=[];
+function tab(title,click){const b=document.createElement('button');b.textContent=title;b.onclick=click;$('nav').append(b);buttons.push(b);return b}
+function switchTo(b,free){for(const k of buttons)k.setAttribute('aria-pressed',String(k===b));$('stage').hidden=!free;$('still').hidden=free;$('save').hidden=free}
+for(const [key,v] of Object.entries(scene.views)){
+ const b=tab(key,()=>{switchTo(b,false);$('still').src=v.file;$('save').href=v.file;$('note').textContent=(v.note||key)+(v.outside.length?'。部分或全部出框的体块有 '+v.outside.join('、'):'')});
+}
+
+function render(){
+
+ const A=$('yaw').value*Math.PI/180,B=$('pitch').value*Math.PI/180;
+ const R=[Math.cos(A),0,-Math.sin(A)],U=[-Math.sin(A)*Math.sin(B),Math.cos(B),-Math.cos(A)*Math.sin(B)],D=cross(R,U);
+ const w=ctx.canvas.width,h=ctx.canvas.height,z=new Float32Array(w*h).fill(-Infinity),img=ctx.createImageData(w,h),data=img.data,s=h*$('scale').value/(span*85);
+ const proj=q=>{const p=sub(q,center);return [w*.5+s*dot(p,R),h*.5-s*dot(p,U),dot(p,D)]};
+ for(const [,a,b,c,col] of mesh){
+  const [x,y,d]=proj(a),[x1,y1,d1]=proj(b),[x2,y2,d2]=proj(c);
+  const det=(x1-x)*(y2-y)-(y1-y)*(x2-x);if(Math.abs(det)<1e-7)continue;
+  const n=cross(sub(b,a),sub(c,a)),lum=.58+.42*Math.max(0,Math.sign(dot(n,D))*dot(n,scene.light)/Math.hypot(...n));
+  const l=Math.max(0,Math.floor(Math.min(x,x1,x2))),r=Math.min(w,Math.ceil(Math.max(x,x1,x2)));
+  const t=Math.max(0,Math.floor(Math.min(y,y1,y2))),bottom=Math.min(h,Math.ceil(Math.max(y,y1,y2)));
+  for(let j=t;j<bottom;j++)for(let i=l;i<r;i++){
+   let xx=i+.5-x,yy=j+.5-y,u=(xx*(y2-y)-yy*(x2-x))/det,v=((x1-x)*yy-(y1-y)*xx)/det;
+   if(u<0||v<0||u+v>1)continue;
+   const depth=d+(d1-d)*u+(d2-d)*v,k=i+j*w;if(z[k]>=depth)continue;
+   z[k]=depth;for(let m=0;m<3;m++)data[4*k+m]=col[m]*lum;data[4*k+3]=255;
+  }
+ }
+ ctx.putImageData(img,0,0);
+}
+function orbit(){switchTo(free,true);$('note').textContent='自由观察　水平 '+$('yaw').value+'°　俯仰 '+$('pitch').value+'°　缩放 '+$('scale').value+'%';render()}
+const free=tab('自由观察',orbit);
+for(const id of ['yaw','pitch','scale'])$(id).oninput=orbit;
+let drag;
+$('stage').onpointerdown=e=>{drag=[e.clientX,e.clientY,+$('yaw').value,+$('pitch').value];$('stage').setPointerCapture(e.pointerId)};
+$('stage').onpointermove=e=>{if(!drag)return;$('yaw').value=(540+drag[2]+(drag[0]-e.clientX)*.7)%360-180;$('pitch').value=drag[3]+(e.clientY-drag[1])*.5;orbit()};
+$('stage').onlostpointercapture=()=>drag=null;
+buttons[0].click()
+</script></html>

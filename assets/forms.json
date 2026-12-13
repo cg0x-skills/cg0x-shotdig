@@ -1,0 +1,254 @@
+{
+  "schema": "shotdig.forms/1",
+  "version": "trial",
+  "forms": [
+    {
+      "id": "mist",
+      "name": "月下看梅 · 浓淡与疏密",
+      "source": {
+        "title": "大都会艺术博物馆 · 马远《月下赏梅》",
+        "url": "https://www.metmuseum.org/art/collection/search/44638",
+        "note": "树石的深色与雾中远山的浅灰相隔。"
+      },
+      "principle": "同一段轮廓由浓转淡，墨色最重的一笔旁留出一截松动的边。",
+      "body": "领与发在一侧积成一块，另一侧露出完整颈线。眉眼只留最有力的一笔，衣摆放得比步子慢。",
+      "palette": "暖绢色、松墨与极淡青灰，靠浓淡分出层次。",
+      "swatches": [
+        "#E9DCC1",
+        "#242D2A",
+        "#A7B5AD"
+      ],
+      "variants": [
+        {
+          "name": "藏锋",
+          "cut": "头发贴颈收低，厚领藏住半边下颌，另一侧的袖子细到露腕。"
+        },
+        {
+          "name": "漏月",
+          "cut": "蓬发与立起的领口靠得很近，在耳下挖出一块干净的椭圆空处。"
+        }
+      ],
+      "accent": "最清晰的一笔落在有表情的结构转折。",
+      "avoid": "少用散碎装饰，保留浓淡过渡。",
+      "staging": [
+        {
+          "cards": [
+            "view.oneeye",
+            "move.lock",
+            "beat.breathe"
+          ]
+        },
+        {
+          "cards": [
+            "view.top",
+            "move.late",
+            "beat.half"
+          ]
+        }
+      ],
+      "finish": {
+        "physical": {
+          "cards": [
+            "render.slim",
+            "style.song",
+            "physical.silk"
+          ]
+        },
+        "digital": {
+          "cards": [
+            "render.brush",
+            "style.kaguya",
+            "digital.eink"
+          ]
+        }
+      },
+      "transfer": "让绢色退成浅阶，只在斜线尽头保留一小片残影。"
+    },
+    {
+      "id": "tower",
+      "name": "希巴姆塔楼 · 密集里一线天",
+      "source": {
+        "title": "联合国教科文组织 · 希巴姆古城",
+        "url": "https://whc.unesco.org/en/documents/9446",
+        "note": "高耸的泥砖房屋紧密成群，墙体自下而上逐渐变薄，有些建筑由高处的通廊连接。"
+      },
+      "principle": "大块上窄下宽，彼此贴得很近，让一条亮缝一直通到最高处。越厚的形，越能衬出薄薄一线光。",
+      "body": "脸与发顶收窄，下装量大且沉。两片厚衣之间留极细亮衬，在一处高位用短搭片接通。",
+      "palette": "熟土赭作大面，暗紫褐落阴影，天光白只照上沿与通缝。",
+      "swatches": [
+        "#B87351",
+        "#523F4B",
+        "#F8EDD0"
+      ],
+      "variants": [
+        {
+          "name": "高接",
+          "cut": "两片披肩落到膝下，只有喉下的一座窄扣相接，正中透出一线亮衬。"
+        },
+        {
+          "name": "退台",
+          "cut": "浓密短发贴住颈侧，外套越向上越薄，在肩头收成两道小台阶。"
+        }
+      ],
+      "accent": "只有这一处跨过亮缝，余下的亮面一直通向上方。",
+      "avoid": "不要把房子画在头顶。外廓的收分与亮缝比窗饰重要。",
+      "staging": [
+        {
+          "cards": [
+            "view.wall",
+            "move.tilt",
+            "beat.skim"
+          ]
+        },
+        {
+          "cards": [
+            "view.worm",
+            "move.crane",
+            "beat.thread"
+          ]
+        }
+      ],
+      "finish": {
+        "physical": {
+          "cards": [
+            "render.lowpoly",
+            "style.dechirico",
+            "physical.fresco"
+          ]
+        },
+        "digital": {
+          "cards": [
+            "render.paint3d",
+            "style.piero",
+            "digital.slide"
+          ]
+        }
+      },
+      "transfer": "保留灰泥的粗面与细亮缝的明暗反差。"
+    },
+    {
+      "id": "puff",
+      "name": "充气糖纸 · 软体与小硬点",
+      "source": {
+        "title": "原创设定 · 掌上玩具广告",
+        "url": "",
+        "note": "把口袋里一块极小的软玩具放大到海报尺寸。它越软，越能显出一处硬东西的存在。"
+      },
+      "principle": "两三个圆而饱满的体块托住一个小小的硬点。哪里压下去，哪里就有另一块鼓出来。",
+      "body": "脸颊和袖子圆厚，眉眼归成简洁短形。小关节藏在软体之间，脚掌有一块能站稳的平底。",
+      "palette": "奶白占大部，蜜柑橙给软体，葡萄黑只留少数硬点。",
+      "swatches": [
+        "#F8EACC",
+        "#F69251",
+        "#352540"
+      ],
+      "variants": [
+        {
+          "name": "双泡",
+          "cut": "袖子前短后长，手腕从紧束处钻出。手一压，肘后顶起更圆的一团。"
+        },
+        {
+          "name": "落座",
+          "cut": "上身小巧，衣摆兜成一个大圆，受力一侧压出平面，鞋尖从对面露出。"
+        }
+      ],
+      "accent": "只有一小块能压平周围的东西，其他配角保持柔和。",
+      "avoid": "不要塞进满屏气泡和贴纸。小尺寸看不见挤压关系就放大凹口。",
+      "staging": [
+        {
+          "cards": [
+            "view.plunge",
+            "move.sink",
+            "beat.press"
+          ]
+        },
+        {
+          "cards": [
+            "view.inside",
+            "move.zoom",
+            "beat.catch"
+          ]
+        }
+      ],
+      "finish": {
+        "physical": {
+          "cards": [
+            "render.clay",
+            "style.pop",
+            "physical.diorama"
+          ]
+        },
+        "digital": {
+          "cards": [
+            "render.grid",
+            "style.bauhaus",
+            "digital.pixel"
+          ]
+        }
+      },
+      "transfer": "微缩黏土压到两种格色，舍弃指纹，压痕至少占一个缺口，平底稳住重心。"
+    },
+    {
+      "id": "port",
+      "name": "航海图 · 一处交会，许多去向",
+      "source": {
+        "title": "美国国会图书馆 · 波托兰海图",
+        "url": "https://guides.loc.gov/nautical-charts/portolan-charts",
+        "note": "图上纵横交错的航向线构成醒目的网络。"
+      },
+      "principle": "先给一整块安静的面，再让几根有去向的直线只在一处相遇。远看是扇，近看每条线都有工作。",
+      "body": "眉梢与指尖分别指向不同方位，宽松衣片一侧受拉。所有拉力都能追到同一扣点。",
+      "palette": "旧帆白压低背景，深蓝画去向，铜绿只标交会处。",
+      "swatches": [
+        "#E5D5B5",
+        "#163A58",
+        "#478F81"
+      ],
+      "variants": [
+        {
+          "name": "索肩",
+          "cut": "衣领退向一侧，三条斜褶从肩胛收进锁骨旁小扣，后片保持一整面。"
+        },
+        {
+          "name": "引腕",
+          "cut": "袖片宽到几乎盖过腰，一根穿腕的细带把袖边提成三角，手一抬所有褶都换向。"
+        }
+      ],
+      "accent": "最重要的一根线越过交点继续走，旁线在此收住。",
+      "avoid": "删去罗盘、舵轮和地图底纹。每根留下的线都要能指出受力点。",
+      "staging": [
+        {
+          "cards": [
+            "view.wrist",
+            "move.body",
+            "beat.tie"
+          ]
+        },
+        {
+          "cards": [
+            "view.counter",
+            "move.lead",
+            "beat.reach"
+          ]
+        }
+      ],
+      "finish": {
+        "physical": {
+          "cards": [
+            "render.ink",
+            "style.construct",
+            "physical.etch"
+          ]
+        },
+        "digital": {
+          "cards": [
+            "render.ligne",
+            "style.jojo",
+            "digital.vector"
+          ]
+        }
+      },
+      "transfer": "把铜版交叉线改写成发光轨迹，密处最亮，保住那一处交点。"
+    }
+  ]
+}

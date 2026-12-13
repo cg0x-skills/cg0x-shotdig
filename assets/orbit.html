@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜签 · 取景器</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f3ec;--muted:#a1b0b7;--line:#344044;--mint:#8eebd2;--gold:#ffc07a;--panel:#182024;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#101517;color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1740px;margin:auto;padding:22px clamp(14px,3vw,60px) 28px}
+header,nav,.row,.actions,footer,.head,.under{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{gap:20px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.08em}h2{font-size:15px;letter-spacing:.06em;font-weight:600}
+em,small,.hint,footer,.under{color:var(--muted);font-size:12px;font-style:normal}
+.brand small,.index,.read,.tag{font:12px var(--mono);letter-spacing:.07em}.index{color:var(--mint);margin-right:9px}
+.tag{color:var(--gold)}.read{color:var(--mint)}.logo{width:40px;height:40px;color:var(--mint)}
+button,input,select{font:inherit;max-width:100%}button,select,input[type=number]{border:1px solid #3b484c;background:#202a2e;border-radius:7px;color:var(--ink);padding:8px 12px;line-height:1.45}
+button,select,summary{cursor:pointer}button:hover,select:hover{background:#303d40;border-color:#647378}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.active,button[aria-pressed=true]{background:#28423f;color:var(--mint);border-color:#518a7e}
+.primary{background:var(--mint);color:#102823;border-color:var(--mint);font-weight:700;padding:10px 22px}.primary:hover{background:#b4ffe8}
+button:disabled{opacity:.5;cursor:wait}button.sub{color:var(--muted);font-size:13px}
+select{max-width:265px;min-width:75px}#case{max-width:min(80vw,355px)}
+.head,.under,footer{justify-content:space-between}.head{padding:14px 17px}
+.head button,.head select,nav button,.tight{font-size:13px;padding:6px 10px}.row{gap:7px}
+.grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.66fr);gap:14px}
+.panel{background:var(--panel);border:1px solid #303b3f;border-radius:14px;min-width:0;overflow:hidden}
+.look{display:flex;flex-direction:column}.monitor{flex-grow:1;position:relative;display:flex;align-items:center;justify-content:center;background:#0c1012;overflow:hidden;min-height:305px}
+#sphere{background:radial-gradient(ellipse at 47% 40%,#263436 0%,#121c21 80%)}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#world{position:absolute;inset:0;width:100%;height:100%}
+#screen{position:relative;flex:none;width:100%}#film{width:100%;height:auto;cursor:crosshair}
+#overlay{position:absolute;inset:0;pointer-events:none}#overlay.off{display:none}
+#reticle{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);border:1px solid white;border-radius:50%;box-shadow:0 0 0 1px #0e423bcc,inset 0 0 0 1px #0e423bcc}
+#reticle:after{content:"";position:absolute;inset:0;background:transparent;border-radius:50%}
+#gate{position:absolute;border:1px dashed #36746390}
+.under{padding:12px 16px;min-height:48px}#axis{color:#d2dce0;overflow-wrap:anywhere}
+nav{margin:16px 0;gap:7px}nav .ground{border-color:#806142;color:var(--gold)}nav .spacer{flex:1}
+.controls{display:grid;grid-template-columns:minmax(234px,1.32fr) repeat(4,minmax(140px,1fr));padding:18px 0;gap:0}
+.controls>section{padding:0 clamp(12px,1.6vw,28px);min-width:0}
+.controls>section+section{border-left:1px solid var(--line)}
+.ctrl label{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:4px}
+.num{display:flex;align-items:center;gap:3px;color:var(--muted);font:13px var(--mono)}
+input[type=number]{font:14px var(--mono);color:var(--mint);width:74px;text-align:right;padding:6px 3px}
+input[type=range]{width:100%;margin:15px 0 5px;accent-color:var(--mint);height:16px;cursor:pointer}
+.ctrl small{display:block}.ctrl input[type=range]::-webkit-slider-runnable-track{border-radius:8px}
+#anchor{width:100%;margin:8px 0;font-size:13px}#pins{display:flex;gap:6px;flex-wrap:wrap}#pins button{padding:4px 9px;font-size:12px}
+#frozen{display:flex;gap:15px;align-items:baseline;padding:14px 2px;color:#c6d2d6;font-size:13px}
+#frozen b{color:var(--mint);white-space:nowrap}#acting{white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:12px 0 0;margin-bottom:16px}
+summary{color:var(--muted);font-size:13px}details .row{margin:12px 0}details label{color:var(--muted);font-size:13px}
+footer{padding:10px 0;font-size:13px;gap:12px}#message{flex:1;min-width:180px;overflow-wrap:anywhere;color:#d6e4e3}#message.error{color:#ffb89a}
+a{color:var(--mint)}.hint{line-height:1.8}.help{max-width:940px}
+#history{max-width:min(90vw,260px)}#place{overflow-wrap:anywhere}
+@media(max-width:1100px){.controls{grid-template-columns:repeat(2,1fr);row-gap:17px}.controls>section:first-child{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.controls>section:nth-child(even){border:0}.grid{grid-template-columns:1fr 1.55fr}.monitor{min-height:320px}header{gap:10px}.brand{width:100%}#anchor{width:auto}}
+@media(max-width:780px){main{padding-top:15px}.grid{grid-template-columns:1fr;gap:10px}.head,.under{padding:10px 12px}#sphere{min-height:clamp(235px,35svh,310px)}#monitor{min-height:0}.brand{gap:9px}h1{font-size:19px}.controls>section:first-child{gap:8px}.controls>section{padding:0 10px}.ctrl label{flex-wrap:wrap}.ctrl small{font-size:11px}input[type=number]{width:66px}nav{margin:12px 0}.head{gap:6px}#frozen{flex-direction:column;gap:4px}.actions{gap:6px}#case{flex:1}#history{max-width:100%}footer{align-items:start;flex-direction:column}header{margin-bottom:12px}}
+#fold,.touch{display:none}
+@media(pointer:coarse){.wheel{display:none}.touch{display:inline}}
+@media(max-width:780px){
+.grid{display:contents}#fold{display:inline}#sphere{min-height:clamp(205px,28svh,255px)}
+#sphere.hidden,.folded .under{display:none}
+#preview{position:sticky;top:2px;z-index:5;margin-top:9px;box-shadow:0 5px 12px #080d1044}
+#screen{max-height:39svh;max-width:min(100%,var(--cap))!important}
+#film{max-height:39svh}
+}
+@media(max-height:580px){#preview{position:static}}
+#reticle{width:32px;height:32px;border:none;box-shadow:none;background:linear-gradient(#176554,#176554) top center/1px 5px no-repeat,linear-gradient(#176554,#176554) bottom center/1px 5px no-repeat,linear-gradient(#176554,#176554) center right/5px 1px no-repeat,linear-gradient(#176554,#176554) center left/5px 1px no-repeat;filter:drop-shadow(0px 0px 1px white)}
+@media(max-width:780px){.wheel{display:none}.touch{display:inline}#case{flex-basis:calc(100% - 90px);max-width:calc(100% - 75px)}header .actions{width:100%;justify-content:flex-end}#preview{scroll-margin-top:8px}.controls,details,footer{scroll-margin-top:255px}}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="7" ry="19" transform="rotate(48 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="34" cy="8" r="3.3" fill="#ffc07a" stroke="none"/></svg>
+<div><h1>镜签 · 取景器</h1><small>SHOTDIG / ORBIT</small></div></div>
+<label for="case" class="hint">当前简模</label><select id="case" aria-label="当前简模"></select>
+<div class="actions"><button id="reset" class="sub">复位</button><button class="primary" id="lock">锁定机位</button></div>
+</header>
+<div class="grid">
+<section class="panel look">
+<div class="head"><h2><span class="index">01</span>机位球</h2><div class="row"><button id="orbitMode" aria-pressed="true">转机位</button><button id="inspectMode" aria-pressed="false">转沙盘</button><button id="fold">收起</button></div></div>
+<div class="monitor" id="sphere"><canvas id="world" tabindex="0" aria-label="机位球，拖拽或用方向键转动，滚轮改距离"></canvas></div>
+<div class="under"><span><span style="color:var(--gold)">● 相机</span>　<span style="color:var(--mint)">⊙ 锚点</span></span><span id="height" class="tag"></span></div>
+</section>
+<section class="panel look" id="preview">
+<div class="head"><h2><span class="index">02</span>镜头所见</h2><div class="row"><span id="ratio" class="read"></span><button aria-pressed="true" id="cross">标记</button><button id="png">下载取景图</button></div></div>
+<div class="monitor" id="monitor"><div id="screen"><canvas id="film" tabindex="0" aria-label="单击可见表面设置锚点，拖拽转动机位"></canvas><div id="overlay"><div id="gate"></div><div id="reticle"></div></div></div></div>
+<div class="under"><span id="axis"></span><span id="angle" class="tag"></span></div>
+</section>
+</div>
+<nav aria-label="机位预设"><span class="hint">快速取景</span>
+<button data-view="0,0">正前</button><button data-view="90,0">左侧</button><button data-view="-90,0">右侧</button><button data-view="180,0">正后</button><button data-view="0,90">正上</button><button data-view="0,-90">正下</button><button class="ground" id="ground">贴地仰拍</button>
+<span class="spacer"></span><span class="hint">拖动转机位 · <span class="wheel">滚轮调距离</span><span class="touch">滑杆调距离</span> · 点画面选锚点</span></nav>
+<div class="panel controls" id="controls">
+<section><h2>视觉锚点</h2><select id="anchor" aria-label="视觉锚点"></select><div id="pins"></div></section>
+</div>
+<div id="frozen"><b>表演已固定</b><span id="acting"></span></div>
+<details><summary>精确定位与取景说明</summary>
+<div class="row"><span class="hint">锚点坐标（米）</span><label>X <input id="tx" type="number" step=".01"></label><label>Y <input id="ty" type="number" step=".01"></label><label>Z <input id="tz" type="number" step=".01"></label><button id="target" class="tight">对准此点</button></div>
+<div class="row"><label>机高（米） <input id="eyeY" type="number" step=".01"></label><button class="tight" id="setY">升降机位</button><span id="place" class="read"></span></div>
+<p class="hint help">点击取景图上的表面会让相机原地转向所选位置。转动机位球时，球心和半径固定。切换到「转沙盘」或按住 Shift 拖动只改变观察方向。左右以主体自身为准，正上与正下的画面上方分别对应 −Z 和 +Z。世界 Y 轴向上，虚线网格是零高度参考面，只有建入简模的物体会遮挡镜头。贴地预设把相机放在 3 厘米高，沿原方位靠近锚点，适当打开视场。大近小远由实际距离决定。标记偏离画心时，取景沿用了原构图的主体范围。</p>
+</details>
+<footer><div id="message" role="status" aria-live="polite"></div><div class="row"><select id="history" aria-label="已锁定的机位"><option value="">已锁定的机位</option></select><button class="tight" id="json">导出参数</button></div></footer>
+</main><script>const embedded=/*DATA*/;</script><script>/*APP*/</script></body></html>
